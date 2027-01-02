@@ -3,7 +3,7 @@
 # make sure that your dns has a cname set for yata
 # make sure that the yata container allows your hostname, either by setting the environment variable YATA_ALLOWED_HOSTS=yata.yourdomain.com
 # or by adding it in yata under Settings > General > Network > Allowed hostnames
-# yata has no login until you create one under Settings > General > Account, do so (or enable auth below) before exposing it
+# yata has no login until you create one under Settings > General > Account, do so before exposing it, even if you enable auth below (the api location is exempt from it)
 
 server {
     listen 443 ssl;
@@ -46,6 +46,16 @@ server {
         # enable for Tinyauth (requires tinyauth-server.conf in the server block)
         #include /config/nginx/tinyauth-location.conf;
 
+        include /config/nginx/proxy.conf;
+        include /config/nginx/resolver.conf;
+        set $upstream_app yata;
+        set $upstream_port 8420;
+        set $upstream_proto http;
+        proxy_pass $upstream_proto://$upstream_app:$upstream_port;
+    }
+
+    # endpoints that accept a yata api token, they are only protected once a login is created in yata
+    location ~ ^/api/(summary|highlights|history/series|standing|logins)$ {
         include /config/nginx/proxy.conf;
         include /config/nginx/resolver.conf;
         set $upstream_app yata;
