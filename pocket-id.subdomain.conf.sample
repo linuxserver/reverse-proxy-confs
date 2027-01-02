@@ -1,0 +1,32 @@
+## Version 2027/01/02
+# make sure that your pocket-id container is named pocket-id
+# make sure that your dns has a cname set for pocket-id
+# set the following environment variables on the pocket-id container:
+# APP_URL=https://pocket-id.yourdomain.com
+# TRUST_PROXY=<ip or cidr of your swag container, as seen by pocket-id>
+# avoid TRUST_PROXY=true, it lets clients spoof their ip address through the X-Forwarded-For header
+# pocket-id does not support being hosted on a subfolder
+
+server {
+    listen 443 ssl;
+#    listen 443 quic;
+    listen [::]:443 ssl;
+#    listen [::]:443 quic;
+
+    server_name pocket-id.*;
+
+    include /config/nginx/ssl.conf;
+
+    client_max_body_size 0;
+
+    location / {
+
+        include /config/nginx/proxy.conf;
+        include /config/nginx/resolver.conf;
+        set $upstream_app pocket-id;
+        set $upstream_port 1411;
+        set $upstream_proto http;
+        proxy_pass $upstream_proto://$upstream_app:$upstream_port;
+
+    }
+}
