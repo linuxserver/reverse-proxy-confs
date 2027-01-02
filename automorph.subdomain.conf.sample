@@ -54,14 +54,16 @@ server {
 
     }
 
-    # Obtainium/F-Droid feeds and apk downloads, mobile updaters can not log in so auth is not applied here
-    location ^~ /repo/ {
-        include /config/nginx/proxy.conf;
-        include /config/nginx/resolver.conf;
-        set $upstream_app automorph;
-        set $upstream_port 8080;
-        set $upstream_proto http;
-        proxy_pass $upstream_proto://$upstream_app:$upstream_port;
-
-    }
+    # if auth is enabled above, Obtainium/Neo Store can not log in and app updates will fail
+    # uncomment this block to exempt the feeds and apk downloads from auth
+    # the feeds list all patched apks, anyone who knows the hostname will be able to download them
+    # location ^~ /repo/ {
+    #     include /config/nginx/proxy.conf;
+    #     include /config/nginx/resolver.conf;
+    #     set $upstream_app automorph;
+    #     set $upstream_port 8080;
+    #     set $upstream_proto http;
+    #     proxy_pass $upstream_proto://$upstream_app:$upstream_port;
+    #
+    # }
 }
