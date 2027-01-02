@@ -1,16 +1,18 @@
-## Version 2026/04/08
+## Version 2027/01/02
 # make sure that your dockhand container is named dockhand
 # make sure that your dns has a cname set for dockhand
 
 server {
-    listen 443 ssl http2;
+    listen 443 ssl;
 #    listen 443 quic;
-    listen [::]:443 ssl http2;
+    listen [::]:443 ssl;
 #    listen [::]:443 quic;
 
     server_name dockhand.*;
 
     include /config/nginx/ssl.conf;
+
+    client_max_body_size 0;
 
     # enable for ldap auth (requires ldap-location.conf in the location block)
     #include /config/nginx/ldap-server.conf;

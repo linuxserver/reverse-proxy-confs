@@ -1,5 +1,6 @@
-## Version 2025/07/18
-# Make sure that DNS has a cname set for transmission
+## Version 2027/01/02
+# make sure that your transmission container is named transmission
+# make sure that your dns has a cname set for transmission
 #
 # Some Transmission Chrome extensions cannot handle HTTP/2 proxies as they
 # rely on the HTTP Status Text to determine if they should add the

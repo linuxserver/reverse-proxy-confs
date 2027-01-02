@@ -1,4 +1,6 @@
-## Version 2025/07/18
+## Version 2027/01/02
+# make sure that your codimd container is named codimd
+# make sure that your dns has a cname set for codimd
 # make sure you have added the following environmental variables to your run command/compose file
 # CMD_DOMAIN=codimd.server.com
 # CMD_PROTOCOL_USESSL=true
