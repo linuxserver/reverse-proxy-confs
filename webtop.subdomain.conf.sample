@@ -1,5 +1,6 @@
-## Version 2025/07/18
-# make sure that you have a cname set for the webtop
+## Version 2027/01/02
+# make sure that your webtop container is named webtop
+# make sure that your dns has a cname set for webtop
 # set up authentication here, for better security
 
 server {

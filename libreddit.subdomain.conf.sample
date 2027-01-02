@@ -43,7 +43,7 @@ server {
         # enable for Tinyauth (requires tinyauth-server.conf in the server block)
         #include /config/nginx/tinyauth-location.conf;
 
-	include /config/nginx/proxy.conf;
+        include /config/nginx/proxy.conf;
         include /config/nginx/resolver.conf;
         set $upstream_app libreddit;
         set $upstream_port 8080;

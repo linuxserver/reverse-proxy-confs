@@ -1,4 +1,6 @@
-## Version 2025/07/18
+## Version 2027/01/02
+# make sure that your synapse container is named synapse
+# make sure that your dns has a cname set for matrix
 
 server {
     listen 443 ssl;
